@@ -9,6 +9,7 @@ exports.worker = new bullmq_1.Worker("migration-queue", async (job) => {
     console.log("Dados do job:", job.data);
     const runMigrationUrl = env_1.env.runMigrationUrl;
     console.log("URL de migração:", runMigrationUrl);
+    console.log("Segredo interno:", env_1.env.internalSecret ? "✅ Presente" : "❌ Ausente");
     try {
         const response = await fetch(env_1.env.runMigrationUrl, {
             method: "POST",

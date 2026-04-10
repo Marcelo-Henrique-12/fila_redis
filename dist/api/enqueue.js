@@ -4,9 +4,9 @@ exports.enqueueHandler = enqueueHandler;
 const queue_1 = require("../queue/queue");
 async function enqueueHandler(req, res) {
     const body = req.body;
-    // if (req.headers.authorization !== `Bearer ${process.env.INTERNAL_SECRET}`) {
-    //     return res.status(401).json({ error: "Unauthorized" });
-    // }
+    if (req.headers.authorization !== `Bearer ${process.env.INTERNAL_SECRET}`) {
+        return res.status(401).json({ error: "Unauthorized" });
+    }
     if (!body?.projectRef) {
         return res.status(400).json({ error: "projectRef obrigatório" });
     }
