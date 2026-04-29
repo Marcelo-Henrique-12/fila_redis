@@ -11,6 +11,7 @@ export const worker = new Worker(
     const runMigrationUrl = env.runMigrationUrl;
     console.log("URL de migração:", runMigrationUrl);
     console.log("Segredo interno:", env.internalSecret ? "✅ Presente" : "❌ Ausente");
+    console.log("segredo interno:", env.internalSecret);
     try {
       const response = await fetch(env.runMigrationUrl, {
         method: "POST",
@@ -24,6 +25,7 @@ export const worker = new Worker(
       const text = await response.text();
 
       if (!response.ok) {
+        console.error("❌ Erro na resposta da API:", text);
         throw new Error(`HTTP ${response.status}: ${text}`);
       }
 
